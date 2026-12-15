@@ -1,0 +1,45 @@
+CARA MENJALANKAN WEBSITE SALAD IPK (XAMPP)
+
+1. Taruh folder "salad_ipk" di:  D:\XAMPP\htdocs\
+   (file index.php harus langsung ada di dalam folder salad_ipk)
+2. Buka XAMPP Control Panel, klik START pada Apache (MySQL tidak perlu).
+3. Buka browser, ketik:   http://localhost/salad_ipk/
+4. Cek masalah (jika ada):  http://localhost/salad_ipk/cek.php
+
+AKUN ADMIN
+  Email    : admin@saladipk.com
+  Password : admin123
+  Login di : http://localhost/salad_ipk/auth/login.php
+
+AKUN PEMBELI (contoh, langsung bisa dipakai)
+  Email    : user@saladipk.com
+  Password : user123
+  Pesanan dari akun ini otomatis muncul di menu Akun > Pesanan Saya dan di Admin > Pesanan.
+  Pembeli lain: klik Masuk > Daftar untuk membuat akun sendiri.
+
+NOMOR WHATSAPP TOKO: 082288878181 (bisa diubah di Admin > Pembayaran).
+
+Jika muncul "Ekstensi SQLite belum aktif":
+  buka D:\XAMPP\php\php.ini, hapus tanda ; di depan
+  extension=pdo_sqlite dan extension=sqlite3, simpan, lalu Stop & Start Apache.
+
+FITUR PEMBAYARAN, PESANAN & STRUK
+  CARA BAYAR (2 pilihan):
+  - Tunai          : pembeli bayar ke kasir. Admin buka menu Pesanan > kotak Pembayaran,
+                     isi "Uang diterima" (atau tekan Uang pas), lalu "Terima Tunai & Lunas".
+  - Transfer Bank  : pembeli transfer sesuai nominal (ada kode unik), unggah foto bukti,
+                     lalu admin menekan "Verifikasi & Lunas" di menu Pesanan.
+  - WAJIB: isi nomor rekening asli di Admin > Pembayaran (kalau tidak, pembeli diberi
+    peringatan rekening belum diisi).
+
+  PESANAN MASUK (Admin > Pesanan), alur 3 langkah:
+  - Baru Masuk  -> tekan "Terima & Proses"
+  - Diproses    -> tekan "Tandai Selesai"
+  - Selesai     (atau "Batalkan" kapan saja sebelum selesai)
+  - Kotak angka di atas = jumlah pesanan per status; "Cek Pembayaran" = bukti transfer yang menunggu dicek.
+
+  STRUK: ada banner status besar (LUNAS / MENUNGGU CEK / BELUM BAYAR / DIBATALKAN),
+  rincian item, total, uang diterima & kembalian, tombol Cetak/PDF dan WhatsApp.
+
+  Database lama tetap aman: kolom baru ditambahkan otomatis. Jangan hapus file salad_ipk.sqlite.
+  Folder assets/uploads harus bisa ditulis (untuk bukti transfer).
